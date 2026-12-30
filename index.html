@@ -4,72 +4,85 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>BluVido Admin</title>
+<title>ঝলক অ্যাডমিন প্যানেল</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <style>
-:root{--bg:#07070b;--card:#12121a;--card2:#1a1a25;--tx:#f4f0e6;--mut:#9a95a8;--ac:#f0c45c;--ac2:#c58a22;--ln:rgba(240,196,92,.22);--ok:#22c55e;--bad:#ef4444}
+:root{--bg:#07070b;--card:#12121a;--card2:#1a1a25;--tx:#f4f0e6;--mut:#9a95a8;--ac:#f0c45c;--ac2:#c58a22;--ln:rgba(240,196,92,.22);--ok:#22c55e;--bad:#ef4444;--warn:#f59e0b}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{background:var(--bg);color:var(--tx);font-family:'Hind Siliguri',system-ui,sans-serif;line-height:1.55;min-height:100vh}
 body::before{content:'';position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 0 0,rgba(240,196,92,.13),transparent 70%),radial-gradient(600px 500px at 100% 0,rgba(139,92,246,.12),transparent 70%)}
 button,input,select,textarea{font:inherit;color:inherit}
-input,select,textarea{font-size:16px}
+input,select,textarea{font-size:15px}
 a{color:var(--ac)}
 .mut{color:var(--mut)}.sm{font-size:.82rem}
 [hidden]{display:none!important}
-.btn{border:0;cursor:pointer;padding:10px 18px;border-radius:99px;font-weight:700;color:#1b1406;background:linear-gradient(135deg,#fbe9a8,var(--ac),var(--ac2));transition:.2s;white-space:nowrap}
+.btn{border:0;cursor:pointer;padding:10px 18px;border-radius:99px;font-weight:700;color:#1b1406;background:linear-gradient(135deg,#fbe9a8,var(--ac),var(--ac2));transition:.2s;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;justify-content:center}
 .btn:hover{filter:brightness(1.08)}
 .btn.gh{background:var(--card2);color:var(--tx);border:1px solid var(--ln)}
-.btn.ok{background:var(--ok);color:#fff}.btn.bad{background:var(--bad);color:#fff}
+.btn.ok{background:var(--ok);color:#fff}.btn.bad{background:var(--bad);color:#fff}.btn.warn{background:var(--warn);color:#1b1406}
 .btn.s{padding:6px 12px;font-size:.8rem}
-.btn[disabled]{opacity:.5}
-input,select,textarea{width:100%;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.35);outline:0}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+input,select,textarea{width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.35);outline:0}
 input:focus,select:focus,textarea:focus{border-color:var(--ac)}
-textarea{min-height:90px;font-family:ui-monospace,Menlo,monospace;font-size:14px}
+textarea{min-height:82px;font-family:ui-monospace,Menlo,monospace;font-size:13.5px}
 label{display:block;font-size:.82rem;color:var(--mut);margin-top:10px}
 label input,label select,label textarea{margin-top:4px;color:var(--tx)}
-.chk{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--tx);font-size:.95rem}
+.chk{display:flex;align-items:center;gap:8px;margin-top:12px;color:var(--tx);font-size:.94rem;cursor:pointer}
 .chk input{width:auto}
+
 /* login */
 #login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
-.lbox{width:100%;max-width:380px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--ln);border-radius:22px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
-.logo{font-family:'Playfair Display',serif;font-weight:800;font-size:1.6rem;letter-spacing:3px;background:linear-gradient(135deg,#fff3c4,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center}
+.lbox{width:100%;max-width:390px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--ln);border-radius:22px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.logo{font-family:'Playfair Display','Hind Siliguri',serif;font-weight:800;font-size:1.55rem;letter-spacing:1.5px;background:linear-gradient(135deg,#fff3c4,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center}
+
 /* layout */
 #app{display:flex;min-height:100vh}
-.side{width:230px;flex:none;background:rgba(18,18,26,.9);border-right:1px solid var(--ln);padding:18px 12px;position:sticky;top:0;height:100vh;overflow-y:auto}
-.side .logo{margin-bottom:16px}
-.side button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 12px;margin-bottom:4px;border-radius:12px;border:0;background:none;cursor:pointer;color:var(--mut);transition:.2s}
+.side{width:240px;flex:none;background:rgba(18,18,26,.94);border-right:1px solid var(--ln);padding:16px 12px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.side .logo{margin-bottom:6px}
+.role-chip{text-align:center;margin-bottom:14px}
+.role-badge{display:inline-block;padding:3px 12px;border-radius:99px;font-size:.74rem;font-weight:700;letter-spacing:.3px}
+.role-badge.admin{background:linear-gradient(135deg,#fbe9a8,var(--ac));color:#1b1406}
+.role-badge.moderator{background:#3b82f6;color:#fff}
+.role-badge.editor{background:#8b5cf6;color:#fff}
+.side button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;margin-bottom:4px;border-radius:12px;border:0;background:none;cursor:pointer;color:var(--mut);transition:.2s;font-size:.92rem}
 .side button:hover{background:rgba(255,255,255,.05);color:var(--tx)}
 .side button.on{background:linear-gradient(135deg,rgba(240,196,92,.22),rgba(139,92,246,.14));color:var(--ac);font-weight:700}
 .side .bg{margin-left:auto;background:var(--bad);color:#fff;border-radius:99px;font-size:.7rem;padding:1px 8px}
 .main{flex:1;min-width:0;padding:20px}
-.top{display:none}
-@media(max-width:820px){
+@media(max-width:860px){
   #app{flex-direction:column}
-  .side{width:100%;height:auto;position:sticky;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--ln)}
-  .side .logo{display:none}
+  .side{width:100%;height:auto;position:sticky;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid var(--ln);align-items:center}
+  .side .logo,.side .role-chip{display:none}
   .side button{width:auto;flex:none;margin:0;padding:8px 12px;white-space:nowrap}
   .main{padding:14px}
 }
-h2{font-family:'Playfair Display','Hind Siliguri',serif;margin-bottom:12px}
+
+h2{font-family:'Playfair Display','Hind Siliguri',serif;margin-bottom:12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 h3{margin:16px 0 8px;color:var(--ac)}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:16px;margin-bottom:16px}
 .stats{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
 @media(min-width:900px){.stats{grid-template-columns:repeat(4,1fr)}}
 .stat{padding:16px;border-radius:18px;background:linear-gradient(135deg,rgba(240,196,92,.14),rgba(139,92,246,.1));border:1px solid var(--ln)}
-.stat b{display:block;font-size:1.8rem;color:var(--ac)}
+.stat b{display:block;font-size:1.75rem;color:var(--ac)}
 .g2{display:grid;gap:0 14px;grid-template-columns:1fr}
-@media(min-width:700px){.g2{grid-template-columns:1fr 1fr}}
+@media(min-width:720px){.g2{grid-template-columns:1fr 1fr}}
+.g3{display:grid;gap:0 14px;grid-template-columns:1fr}
+@media(min-width:820px){.g3{grid-template-columns:repeat(3,1fr)}}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .tbl{display:flex;flex-direction:column;gap:8px}
-.it{display:flex;gap:12px;align-items:center;padding:10px;border-radius:14px;background:var(--card2);border:1px solid rgba(255,255,255,.06);flex-wrap:wrap}
-.it img,.it .tp{width:84px;height:50px;border-radius:8px;object-fit:cover;background:#000;flex:none;display:flex;align-items:center;justify-content:center}
-.it .inf{flex:1;min-width:160px}
+.it{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--card2);border:1px solid rgba(255,255,255,.06);flex-wrap:wrap}
+.it img,.it .tp{width:88px;height:52px;border-radius:8px;object-fit:cover;background:#000;flex:none;display:flex;align-items:center;justify-content:center}
+.it .inf{flex:1;min-width:170px}
 .it .inf b{display:block}
 .pill{font-size:.72rem;font-weight:700;padding:2px 9px;border-radius:99px;display:inline-block}
-.pill.f{background:var(--ok);color:#fff}.pill.p{background:var(--ac);color:#1b1406}.pill.pending{background:#f59e0b;color:#1b1406}.pill.approved,.pill.paid{background:var(--ok);color:#fff}.pill.rejected{background:var(--bad);color:#fff}
+.pill.f{background:var(--ok);color:#fff}.pill.p{background:var(--ac);color:#1b1406}.pill.hero{background:#8b5cf6;color:#fff}
+.pill.pending{background:#f59e0b;color:#1b1406}.pill.approved,.pill.paid{background:var(--ok);color:#fff}.pill.rejected{background:var(--bad);color:#fff}
+.ad-row{display:grid;grid-template-columns:1fr 1.8fr 90px auto;gap:8px;align-items:end;padding:10px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.08);margin-top:8px}
+@media(max-width:720px){.ad-row{grid-template-columns:1fr 1fr}}
+.ad-row label{margin-top:0}
 .chat{display:grid;gap:12px;grid-template-columns:1fr}
 @media(min-width:800px){.chat{grid-template-columns:260px 1fr}}
 .cl{max-height:60vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
@@ -82,17 +95,20 @@ h3{margin:16px 0 8px;color:var(--ac)}
 .m.u{align-self:flex-start;background:var(--card2);border:1px solid var(--ln)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14141c;border:1px solid var(--ln);color:var(--ac);padding:10px 20px;border-radius:99px;z-index:99}
 .note{padding:10px 14px;border-radius:12px;background:rgba(240,196,92,.08);border:1px dashed var(--ln);font-size:.88rem;color:var(--mut);margin-bottom:12px}
+.maint-on{border:1.5px solid var(--bad)!important;background:rgba(239,68,68,.1)!important}
+.live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);margin-right:4px}
+.live-dot.off{background:var(--bad);box-shadow:0 0 8px var(--bad)}
 </style>
 </head>
 <body>
 
 <div id="login">
   <form class="lbox" id="lf">
-    <div class="logo">▶ BluVido</div>
-    <p class="mut sm" style="text-align:center;margin:4px 0 10px">অ্যাডমিন প্যানেল</p>
+    <div class="logo">▶ ঝলক Admin</div>
+    <p class="mut sm" style="text-align:center;margin:4px 0 12px">অ্যাডমিন / মডারেটর / এডিটর প্যানেল</p>
     <label>ইমেইল<input id="le" type="email" required autocomplete="username"></label>
     <label>পাসওয়ার্ড<input id="lp" type="password" required autocomplete="current-password"></label>
-    <button class="btn" style="width:100%;margin-top:16px" type="submit">লগইন</button>
+    <button class="btn" style="width:100%;margin-top:16px" type="submit">লগইন করুন</button>
     <p id="lerr" class="sm" style="color:var(--bad);margin-top:10px;text-align:center"></p>
   </form>
 </div>
@@ -103,7 +119,7 @@ h3{margin:16px 0 8px;color:var(--ac)}
 </div>
 
 <script>
-/* ===== Firebase কনফিগ (থিমের কনফিগের সাথে একই) ===== */
+/* ===== Firebase কনফিগ (ফ্রন্ট সাইট থিমের সাথে একই) ===== */
 var FBCFG = {
   apiKey: 'AIzaSyBO2yZMKhh9ytNI9UK0Q9TZBGUKefCTLP4',
   authDomain: 'bluviralvdo.firebaseapp.com',
@@ -112,7 +128,7 @@ var FBCFG = {
   messagingSenderId: '82583017057',
   appId: '1:82583017057:web:d3d6394d444246984b3c20'
 };
-/* ================================================== */
+/* ======================================================= */
 
 var $ = function(s, r){ return (r || document).querySelector(s); };
 var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
@@ -120,10 +136,19 @@ function toast(m){ var t = document.createElement('div'); t.className = 'toast';
 function money(n){ return '৳' + (Math.round((+n || 0) * 100) / 100); }
 function fdate(ts){ try { return (ts && ts.toDate ? ts.toDate() : new Date()).toLocaleString('bn-BD', {day:'numeric', month:'short', hour:'numeric', minute:'2-digit'}); } catch(e) { return ''; } }
 
+var CATS = ['ভাইরাল','বিনোদন','খবর','মিউজিক','গেমিং','খেলাধুলা','প্রযুক্তি','কমেডি','শর্টস','টিউটোরিয়াল'];
+var SHORTCUTS = [['all','সকল'],['latest','লেটেস্ট'],['paid','পেইড'],['viral','ভাইরাল'],['entertainment','বিনোদন'],['shorts','শর্ট ভিডিও'],['music','মিউজিক']];
+var ROLE_LABEL = { admin:'অ্যাডমিন', moderator:'মডারেটর', editor:'এডিটর' };
+var ROLE_TABS = {
+  admin: ['dash','videos','hero','unlock','maint','dep','wd','users','roles','notify','chat','settings'],
+  moderator: ['dash','videos','hero','dep','wd','users','notify','chat'],
+  editor: ['dash','videos','hero','notify']
+};
+
 if (!FBCFG.apiKey) { document.body.innerHTML = '<div style="padding:40px;text-align:center">⚙️ Firebase কনফিগ পাওয়া যায়নি।</div>'; throw new Error('no config'); }
 firebase.initializeApp(FBCFG);
 var auth = firebase.auth(), db = firebase.firestore(), FV = firebase.firestore.FieldValue;
-var ME = null, subs = [], badge = { dep: 0, wd: 0, chat: 0 };
+var ME = null, MY_ROLE = 'admin', subs = [], badge = { dep: 0, wd: 0, chat: 0 }, LIVE_SET = {};
 
 function parseVideo(u){
   u = String(u || '').trim(); var m;
@@ -134,7 +159,7 @@ function parseVideo(u){
   return { p:'other', thumb:'' };
 }
 
-/* ---------- লগইন ---------- */
+/* ---------- লগইন ও রোল যাচাই ---------- */
 $('#lf').onsubmit = function(e){
   e.preventDefault(); $('#lerr').textContent = '';
   auth.signInWithEmailAndPassword($('#le').value.trim(), $('#lp').value).catch(function(){ $('#lerr').textContent = 'ইমেইল বা পাসওয়ার্ড ভুল'; });
@@ -143,19 +168,52 @@ auth.onAuthStateChanged(function(u){
   subs.forEach(function(s){ s(); }); subs = [];
   if (!u) { $('#login').hidden = false; $('#app').hidden = true; return; }
   db.doc('admins/' + u.uid).get().then(function(s){
-    if (!s.exists) { $('#lerr').textContent = 'আপনি অ্যাডমিন নন'; auth.signOut(); return; }
-    ME = u; $('#login').hidden = true; $('#app').hidden = false; buildNav(); watchBadges(); go('dash');
+    if (!s.exists) { $('#lerr').textContent = 'আপনার অ্যাডমিন/টিম এক্সেস নেই'; auth.signOut(); return; }
+    var d = s.data() || {};
+    if (d.active === false) { $('#lerr').textContent = 'আপনার একাউন্ট সাময়িকভাবে বন্ধ রাখা হয়েছে'; auth.signOut(); return; }
+    MY_ROLE = (d.role && ROLE_TABS[d.role]) ? d.role : 'admin';
+    ME = u;
+    $('#login').hidden = true;
+    $('#app').hidden = false;
+    watchSiteSettings();
+    watchBadges();
+    buildNav();
+    go('dash');
   }).catch(function(){ $('#lerr').textContent = 'অনুমতি নেই'; auth.signOut(); });
 });
 
+function watchSiteSettings(){
+  subs.push(db.doc('settings/site').onSnapshot(function(s){
+    LIVE_SET = s.exists ? s.data() : {};
+  }));
+}
+
 /* ---------- নেভিগেশন ---------- */
-var TABS = [['dash','📊','ড্যাশবোর্ড'],['videos','🎬','ভিডিও'],['dep','⬇️','ডিপোজিট'],['wd','⬆️','উইথড্র'],['users','👥','ইউজার'],['notify','🔔','নোটিফিকেশন'],['chat','💬','লাইভ চ্যাট'],['settings','⚙️','সেটিংস']];
+var TABS = [
+  ['dash','📊','ড্যাশবোর্ড'],
+  ['videos','🎬','ভিডিও ও পোস্ট'],
+  ['hero','🌟','হিরো ব্যানার'],
+  ['unlock','🔓','পোস্ট আনলক ও অ্যাড'],
+  ['maint','🛠️','মেইনটেইনেন্স মোড'],
+  ['dep','⬇️','ডিপোজিট'],
+  ['wd','⬆️','উইথড্র'],
+  ['users','👥','ইউজার'],
+  ['roles','🛡️','রোল ও টিম'],
+  ['notify','🔔','নোটিফিকেশন'],
+  ['chat','💬','লাইভ চ্যাট'],
+  ['settings','⚙️','সাইট সেটিংস']
+];
 var cur = 'dash';
 function buildNav(){
-  $('#side').innerHTML = '<div class="logo">▶ BluVido</div>' + TABS.map(function(t){
-    var b = badge[t[0]] ? '<span class="bg">' + badge[t[0]] + '</span>' : '';
-    return '<button data-t="' + t[0] + '" class="' + (t[0] === cur ? 'on' : '') + '" type="button">' + t[1] + ' ' + t[2] + b + '</button>';
-  }).join('') + '<button id="out" type="button">🚪 লগআউট</button>';
+  var allowed = ROLE_TABS[MY_ROLE] || ROLE_TABS.editor;
+  $('#side').innerHTML =
+    '<div class="logo">▶ ঝলক</div>' +
+    '<div class="role-chip"><span class="role-badge ' + MY_ROLE + '">' + esc(ROLE_LABEL[MY_ROLE] || MY_ROLE) + '</span></div>' +
+    TABS.filter(function(t){ return allowed.indexOf(t[0]) > -1; }).map(function(t){
+      var b = badge[t[0]] ? '<span class="bg">' + badge[t[0]] + '</span>' : '';
+      return '<button data-t="' + t[0] + '" class="' + (t[0] === cur ? 'on' : '') + '" type="button">' + t[1] + ' ' + t[2] + b + '</button>';
+    }).join('') +
+    '<button id="out" type="button">🚪 লগআউট</button>';
   $('#out').onclick = function(){ auth.signOut(); };
   Array.prototype.forEach.call($('#side').querySelectorAll('[data-t]'), function(b){ b.onclick = function(){ go(b.getAttribute('data-t')); }; });
 }
@@ -166,41 +224,73 @@ function watchBadges(){
 }
 var viewSubs = [];
 function go(t){
+  var allowed = ROLE_TABS[MY_ROLE] || ROLE_TABS.editor;
+  if (allowed.indexOf(t) === -1) { toast('এই মডিউলে আপনার অনুমতি নেই'); return; }
   cur = t; buildNav();
   viewSubs.forEach(function(s){ s(); }); viewSubs = [];
   var v = $('#view'); v.innerHTML = '<p class="mut">লোড হচ্ছে...</p>';
-  ({ dash: vDash, videos: vVideos, dep: vDep, wd: vWd, users: vUsers, notify: vNotify, chat: vChat, settings: vSettings })[t](v);
+  var map = { dash: vDash, videos: vVideos, hero: vHero, unlock: vUnlock, maint: vMaint, dep: vDep, wd: vWd, users: vUsers, roles: vRoles, notify: vNotify, chat: vChat, settings: vSettings };
+  map[t](v);
 }
 
 /* ---------- ড্যাশবোর্ড ---------- */
 function vDash(v){
-  Promise.all([db.collection('videos').get(), db.collection('users').limit(1000).get(), db.collection('deposits').where('status', '==', 'approved').get(), db.collection('purchases').get()]).then(function(r){
+  Promise.all([
+    db.collection('videos').get(),
+    db.collection('users').limit(1000).get(),
+    db.collection('deposits').where('status', '==', 'approved').get(),
+    db.collection('purchases').get(),
+    db.doc('settings/site').get()
+  ]).then(function(r){
     var dep = 0; r[2].forEach(function(d){ dep += +d.data().amount || 0; });
     var sales = 0; r[3].forEach(function(d){ sales += +d.data().price || 0; });
-    v.innerHTML = '<h2>📊 ড্যাশবোর্ড</h2><div class="stats">' +
-      [['ভিডিও', r[0].size], ['ইউজার', r[1].size], ['মোট ডিপোজিট', money(dep)], ['ভিডিও বিক্রি', money(sales) + ' (' + r[3].size + 'টি)']].map(function(x){ return '<div class="stat"><span class="mut sm">' + x[0] + '</span><b>' + x[1] + '</b></div>'; }).join('') +
-      '</div><div class="note" style="margin-top:16px">অপেক্ষমাণ ডিপোজিট: ' + badge.dep + ' · অপেক্ষমাণ উইথড্র: ' + badge.wd + ' · অপঠিত চ্যাট: ' + badge.chat + '</div>';
+    var st = r[4].exists ? r[4].data() : {};
+    var mOn = !!(st.maintenance && st.maintenance.enabled);
+    var vObj = st.verify || {};
+    v.innerHTML = '<h2>📊 ড্যাশবোর্ড</h2>' +
+      '<div class="stats">' +
+        [['ভিডিও/পোস্ট', r[0].size], ['ইউজার', r[1].size], ['মোট ডিপোজিট', money(dep)], ['ভিডিও বিক্রি', money(sales) + ' (' + r[3].size + 'টি)']].map(function(x){
+          return '<div class="stat"><span class="mut sm">' + x[0] + '</span><b>' + x[1] + '</b></div>';
+        }).join('') +
+      '</div>' +
+      '<div class="card" style="margin-top:16px">' +
+        '<div class="row" style="justify-content:space-between">' +
+          '<div><b>সাইট স্ট্যাটাস:</b> <span class="live-dot ' + (mOn ? 'off' : '') + '"></span>' + (mOn ? '<span style="color:var(--bad);font-weight:700">মেইনটেইনেন্স মোড চালু</span>' : '<span style="color:var(--ok);font-weight:700">সাইট লাইভ আছে</span>') + '</div>' +
+          '<div><b>পোস্ট আনলক:</b> ' + (vObj.enabled === false ? 'বন্ধ' : ('চালু (' + (vObj.adCount || (vObj.ads && vObj.ads.length) || 2) + 'টি অ্যাড · ' + (vObj.seconds || 5) + ' সেকেন্ড · ' + (vObj.rotateAds === false ? 'ফিক্সড' : 'রোটেশন চালু') + ')')) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="note">অপেক্ষমাণ ডিপোজিট: ' + badge.dep + ' · অপেক্ষমাণ উইথড্র: ' + badge.wd + ' · অপঠিত চ্যাট: ' + badge.chat + ' · আপনার রোল: ' + esc(ROLE_LABEL[MY_ROLE]) + '</div>';
   }).catch(function(e){ v.innerHTML = '<p>লোড হয়নি: ' + esc(e.message) + '</p>'; });
 }
 
-/* ---------- ভিডিও ---------- */
+/* ---------- ভিডিও ও পোস্ট (ক্যাটাগরি, বাংলা/ইংরেজি টাইটেল, ব্যাজ, হিরো ফ্ল্যাগ সহ) ---------- */
 function vVideos(v){
-  v.innerHTML = '<h2>🎬 ভিডিও</h2><div class="card"><h3 id="vft" style="margin-top:0">➕ নতুন ভিডিও</h3><form id="vf">' +
-    '<div class="g2"><label>টাইটেল<input id="vtitle" required></label>' +
-    '<label>ভিডিও লিংক (Terabox / Google Drive / Facebook / সরাসরি mp4)<input id="vurl" required placeholder="https://..."></label>' +
-    '<label>থাম্বনেইল ইমেজ লিংক (ঐচ্ছিক — না দিলে ভিডিও থেকেই থাম্বনেইল হবে)<input id="vthumb" placeholder="https://..."></label>' +
-    '<label>ভিডিও সাইজ<select id="vratio"><option value="16/9">ল্যান্ডস্কেপ (১৬:৯)</option><option value="9/16">পোর্ট্রেট / Shorts (৯:১৬)</option></select></label>' +
-    '<label>ধরন<select id="vtype"><option value="free">ফ্রি</option><option value="paid">পেইড (লক করা)</option></select></label>' +
-    '<label id="vpw" hidden>প্রাইস (টাকা)<input id="vprice" type="number" min="1" step="1"></label></div>' +
+  v.innerHTML = '<h2>🎬 ভিডিও ও পোস্ট ম্যানেজমেন্ট</h2><div class="card"><h3 id="vft" style="margin-top:0">➕ নতুন ভিডিও / পোস্ট</h3><form id="vf">' +
+    '<div class="g2">' +
+      '<label>টাইটেল (বাংলা)<input id="vtitle" required placeholder="ভিডিওর বাংলা টাইটেল"></label>' +
+      '<label>টাইটেল (English — ঐচ্ছিক)<input id="vtitleEn" placeholder="Video English title"></label>' +
+      '<label>ভিডিও লিংক (Terabox / Google Drive / Facebook / সরাসরি mp4)<input id="vurl" required placeholder="https://..."></label>' +
+      '<label>থাম্বনেইল ইমেজ লিংক (ঐচ্ছিক)<input id="vthumb" placeholder="https://..."></label>' +
+      '<label>ক্যাটাগরি<select id="vcat">' + CATS.map(function(c){ return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('') + '</select></label>' +
+      '<label>সময়কাল (Duration, যেমন 05:24)<input id="vdur" placeholder="05:24"></label>' +
+      '<label>ব্যাচ/ব্যাজ (বাংলা, যেমন ভাইরাল / নতুন)<input id="vbadge" placeholder="সর্বশেষ আপডেট"></label>' +
+      '<label>ব্যাচ/ব্যাজ (English, ঐচ্ছিক)<input id="vbadgeEn" placeholder="Latest Update"></label>' +
+      '<label>ভিডিও সাইজ<select id="vratio"><option value="16/9">ল্যান্ডস্কেপ (১৬:৯)</option><option value="9/16">পোর্ট্রেট / Shorts (৯:১৬)</option></select></label>' +
+      '<label>ধরন<select id="vtype"><option value="free">ফ্রি</option><option value="paid">পেইড (লক করা)</option></select></label>' +
+      '<label id="vpw" hidden>প্রাইস (টাকা)<input id="vprice" type="number" min="1" step="1"></label>' +
+    '</div>' +
     '<label>বর্ণনা (ঐচ্ছিক)<textarea id="vdesc" style="min-height:60px;font-family:inherit"></textarea></label>' +
-    '<label class="chk"><input id="vhide" type="checkbox"> সাইটে লুকিয়ে রাখুন (Hidden)</label>' +
+    '<div class="row">' +
+      '<label class="chk"><input id="vhero" type="checkbox"> 🌟 হিরো ব্যানারে দেখান</label>' +
+      '<label class="chk"><input id="vhide" type="checkbox"> 🙈 সাইটে লুকিয়ে রাখুন (Hidden)</label>' +
+    '</div>' +
     '<p class="mut sm" id="vdet" style="margin-top:8px"></p>' +
-    '<div class="row" style="margin-top:12px"><button class="btn" type="submit" id="vsave">💾 সেভ করুন</button><button class="btn gh" type="button" id="vcancel" hidden>বাতিল</button></div></form></div>' +
+    '<div class="row" style="margin-top:12px"><button class="btn" type="submit" id="vsave">💾 সেভ ও লাইভ আপডেট</button><button class="btn gh" type="button" id="vcancel" hidden>বাতিল</button></div></form></div>' +
     '<div class="tbl" id="vlist"><p class="mut">লোড হচ্ছে...</p></div>';
   var editId = '';
   $('#vtype').onchange = function(){ $('#vpw').hidden = $('#vtype').value !== 'paid'; };
   $('#vurl').oninput = function(){ var i = parseVideo($('#vurl').value); $('#vdet').textContent = $('#vurl').value ? 'প্ল্যাটফর্ম: ' + i.p : ''; };
-  function reset(){ editId = ''; $('#vf').reset(); $('#vpw').hidden = true; $('#vft').textContent = '➕ নতুন ভিডিও'; $('#vcancel').hidden = true; $('#vdet').textContent = ''; }
+  function reset(){ editId = ''; $('#vf').reset(); $('#vpw').hidden = true; $('#vft').textContent = '➕ নতুন ভিডিও / পোস্ট'; $('#vcancel').hidden = true; $('#vdet').textContent = ''; }
   $('#vcancel').onclick = reset;
   $('#vf').onsubmit = function(e){
     e.preventDefault();
@@ -208,32 +298,60 @@ function vVideos(v){
     if (/youtu\.be|youtube\.com/i.test(url)) { toast('YouTube লিংক সাপোর্টেড নয়। Drive, Terabox, Facebook বা mp4 লিংক দিন'); return; }
     if (paid && price <= 0) { toast('পেইড ভিডিওর প্রাইস দিন'); return; }
     var info = parseVideo(url), id = editId || db.collection('videos').doc().id;
-    var data = { title: $('#vtitle').value.trim(), platform: info.p, thumb: $('#vthumb').value.trim(), thumbAuto: info.thumb || '', ratio: $('#vratio').value,
-                 paid: paid, price: paid ? price : 0, desc: $('#vdesc').value.trim(), hidden: $('#vhide').checked };
+    var data = {
+      title: $('#vtitle').value.trim(),
+      titleBn: $('#vtitle').value.trim(),
+      titleEn: $('#vtitleEn').value.trim(),
+      platform: info.p,
+      thumb: $('#vthumb').value.trim(),
+      thumbAuto: info.thumb || '',
+      category: $('#vcat').value,
+      duration: $('#vdur').value.trim(),
+      badge: $('#vbadge').value.trim(),
+      badgeEn: $('#vbadgeEn').value.trim(),
+      ratio: $('#vratio').value,
+      paid: paid,
+      price: paid ? price : 0,
+      desc: $('#vdesc').value.trim(),
+      hero: $('#vhero').checked,
+      hidden: $('#vhide').checked,
+      updatedAt: FV.serverTimestamp()
+    };
     if (!editId) { data.createdAt = FV.serverTimestamp(); data.views = 0; }
     data.url = paid ? FV.delete() : url;
     $('#vsave').disabled = true;
     var p = paid ? db.doc('videos/' + id + '/private/src').set({ url: url }) : db.doc('videos/' + id + '/private/src').delete().catch(function(){});
-    p.then(function(){ return db.doc('videos/' + id).set(data, { merge: true }); }).then(function(){ toast('সেভ হয়েছে ✓'); reset(); }).catch(function(er){ toast('সমস্যা: ' + er.message); }).then(function(){ $('#vsave').disabled = false; });
+    p.then(function(){ return db.doc('videos/' + id).set(data, { merge: true }); }).then(function(){ toast('সেভ হয়েছে ও ফ্রন্ট সাইটে লাইভ আপডেট হবে ✓'); reset(); }).catch(function(er){ toast('সমস্যা: ' + er.message); }).then(function(){ $('#vsave').disabled = false; });
   };
   viewSubs.push(db.collection('videos').orderBy('createdAt', 'desc').onSnapshot(function(qs){
     var L = $('#vlist'); if (!L) return;
     if (qs.empty) { L.innerHTML = '<p class="mut">এখনো কোনো ভিডিও নেই</p>'; return; }
-    L.innerHTML = ''; var cache = {};
+    L.innerHTML = '';
     qs.forEach(function(d){
-      var x = d.data(); cache[d.id] = x; var t = x.thumb || x.thumbAuto;
+      var x = d.data(), t = x.thumb || x.thumbAuto;
       var el = document.createElement('div'); el.className = 'it';
       el.innerHTML = (t ? '<img referrerpolicy="no-referrer" src="' + esc(t) + '" alt="">' : '<div class="tp">🎬</div>') +
-        '<div class="inf"><b>' + esc(x.title) + (x.hidden ? ' 🙈' : '') + '</b><span class="pill ' + (x.paid ? 'p' : 'f') + '">' + (x.paid ? '🔒 ' + money(x.price) : 'FREE') + '</span> <span class="mut sm">' + esc(x.platform) + ' · 👁 ' + (x.views || 0) + '</span></div>' +
-        '<button class="btn gh s" data-a="e" type="button">✏️ এডিট</button><button class="btn gh s" data-a="h" type="button">' + (x.hidden ? '👁 দেখান' : '🙈 লুকান') + '</button><button class="btn bad s" data-a="d" type="button">🗑</button>';
+        '<div class="inf"><b>' + esc(x.title) + (x.hidden ? ' 🙈' : '') + '</b>' +
+        '<span class="pill ' + (x.paid ? 'p' : 'f') + '">' + (x.paid ? '🔒 ' + money(x.price) : 'FREE') + '</span> ' +
+        (x.hero ? '<span class="pill hero">🌟 হিরো</span> ' : '') +
+        '<span class="mut sm">' + esc(x.category || 'ভাইরাল') + ' · ' + esc(x.platform) + ' · 👁 ' + (x.views || 0) + '</span></div>' +
+        '<button class="btn gh s" data-a="hero" type="button">' + (x.hero ? 'হিরো থেকে সরান' : '🌟 হিরো') + '</button>' +
+        '<button class="btn gh s" data-a="e" type="button">✏️ এডিট</button>' +
+        '<button class="btn gh s" data-a="h" type="button">' + (x.hidden ? '👁 দেখান' : '🙈 লুকান') + '</button>' +
+        (MY_ROLE !== 'editor' ? '<button class="btn bad s" data-a="d" type="button">🗑</button>' : '');
       el.onclick = function(ev){
         var a = ev.target.closest('[data-a]'); if (!a) return; a = a.getAttribute('data-a');
         if (a === 'd') { if (confirm('ভিডিওটি মুছে ফেলবেন?')) db.doc('videos/' + d.id + '/private/src').delete().catch(function(){}).then(function(){ return db.doc('videos/' + d.id).delete(); }); }
         if (a === 'h') db.doc('videos/' + d.id).update({ hidden: !x.hidden });
+        if (a === 'hero') db.doc('videos/' + d.id).update({ hero: !x.hero }).then(function(){ toast(!x.hero ? 'হিরো ব্যানারে যুক্ত হয়েছে ✓' : 'হিরো ব্যানার থেকে সরানো হয়েছে'); });
         if (a === 'e') {
           editId = d.id; $('#vft').textContent = '✏️ এডিট: ' + x.title; $('#vcancel').hidden = false;
-          $('#vtitle').value = x.title || ''; $('#vthumb').value = x.thumb || ''; $('#vratio').value = x.ratio || '16/9';
-          $('#vtype').value = x.paid ? 'paid' : 'free'; $('#vpw').hidden = !x.paid; $('#vprice').value = x.price || ''; $('#vdesc').value = x.desc || ''; $('#vhide').checked = !!x.hidden;
+          $('#vtitle').value = x.title || ''; $('#vtitleEn').value = x.titleEn || ''; $('#vthumb').value = x.thumb || '';
+          $('#vcat').value = x.category || CATS[0]; $('#vdur').value = x.duration || '';
+          $('#vbadge').value = x.badge || ''; $('#vbadgeEn').value = x.badgeEn || '';
+          $('#vratio').value = x.ratio || '16/9';
+          $('#vtype').value = x.paid ? 'paid' : 'free'; $('#vpw').hidden = !x.paid; $('#vprice').value = x.price || '';
+          $('#vdesc').value = x.desc || ''; $('#vhero').checked = !!x.hero; $('#vhide').checked = !!x.hidden;
           if (x.paid) db.doc('videos/' + d.id + '/private/src').get().then(function(s){ $('#vurl').value = s.exists ? s.data().url : ''; }); else $('#vurl').value = x.url || '';
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -241,6 +359,243 @@ function vVideos(v){
       L.appendChild(el);
     });
   }, function(e){ var L = $('#vlist'); if (L) L.innerHTML = '<p>' + esc(e.message) + '</p>'; }));
+}
+
+/* ---------- হিরো ব্যানার ম্যানেজার ---------- */
+function vHero(v){
+  v.innerHTML = '<h2>🌟 হিরো ব্যানার ও স্লাইডার</h2>' +
+    '<div class="note">এখানে যেকোনো পোস্টে ক্লিক করে হিরো ব্যানারে চালু/বন্ধ করুন। এটি ফ্রন্ট সাইটের হিরো ব্যানারে সাথে সাথে আপডেট হবে।</div>' +
+    '<div class="tbl" id="hlist"><p class="mut">লোড হচ্ছে...</p></div>';
+  viewSubs.push(db.collection('videos').orderBy('createdAt', 'desc').limit(100).onSnapshot(function(qs){
+    var L = $('#hlist'); if (!L) return; L.innerHTML = '';
+    var selected = [];
+    qs.forEach(function(d){
+      var x = d.data();
+      if (x.hero) selected.push(d.id);
+      var el = document.createElement('div'); el.className = 'it';
+      var t = x.thumb || x.thumbAuto;
+      el.innerHTML = (t ? '<img referrerpolicy="no-referrer" src="' + esc(t) + '" alt="">' : '<div class="tp">🎬</div>') +
+        '<div class="inf"><b>' + esc(x.title) + '</b><span class="mut sm">' + esc(x.category || 'ভাইরাল') + ' · ' + esc(x.badge || 'সর্বশেষ আপডেট') + '</span></div>' +
+        '<button class="btn ' + (x.hero ? 'ok' : 'gh') + ' s" type="button">' + (x.hero ? '✓ হিরোতে আছে' : '+ হিরোতে নিন') + '</button>';
+      $('button', el).onclick = function(){
+        db.doc('videos/' + d.id).update({ hero: !x.hero }).then(function(){
+          toast(!x.hero ? 'হিরো ব্যানারে যুক্ত হয়েছে ✓' : 'হিরো ব্যানার থেকে সরানো হয়েছে');
+        });
+      };
+      L.appendChild(el);
+    });
+    db.doc('settings/site').set({ heroIds: selected }, { merge: true }).catch(function(){});
+  }));
+}
+
+/* ---------- পোস্ট আনলক ও একাধিক বিজ্ঞাপন রোটেশন মডিউল ---------- */
+function vUnlock(v){
+  db.doc('settings/site').get().then(function(s){
+    var d = s.exists ? s.data() : {};
+    var V = d.verify || {};
+    var UStyle = d.unlockStyle || {};
+    var ads = Array.isArray(V.ads) && V.ads.length ? V.ads.slice() : [
+      { label: '১ম বিজ্ঞাপন দেখুন', url: V.url || 'https://uplcm.com/4/12003305', seconds: V.seconds || 5 }
+    ];
+    var rotateMode = V.rotateAds !== false;
+    var adCount = V.adCount != null ? V.adCount : Math.min(2, ads.length || 2);
+    var baseSec = V.seconds != null ? V.seconds : 5;
+
+    v.innerHTML = '<h2>🔓 পোস্ট আনলক ও বিজ্ঞাপন রোটেশন</h2>' +
+      '<div class="card">' +
+        '<h3 style="margin-top:0">মূল সেটিংস</h3>' +
+        '<div class="g2">' +
+          '<label class="chk"><input id="uEnabled" type="checkbox"' + (V.enabled !== false ? ' checked' : '') + '> পোস্ট আনলক সিস্টেম চালু রাখুন</label>' +
+          '<label class="chk"><input id="uRotate" type="checkbox"' + (rotateMode ? ' checked' : '') + '> 🔄 বিজ্ঞাপন রোটেশন চালু (একই অ্যাড বারবার না এসে আলাদা আলাদা লিংক আসবে)</label>' +
+        '</div>' +
+        '<div class="g3" style="margin-top:8px">' +
+          '<label>কয়টি বিজ্ঞাপন দেখাতে হবে (প্রতি পোস্টে)<input id="uCount" type="number" min="0" max="10" value="' + esc(adCount) + '"></label>' +
+          '<label>প্রতিটি বিজ্ঞাপনে অপেক্ষার সময় (সেকেন্ড)<input id="uSec" type="number" min="1" max="60" value="' + esc(baseSec) + '"></label>' +
+          '<label>আনলক কার্ডের শিরোনাম<input id="uTitle" value="' + esc(V.title || 'পোস্ট আনলক যাচাই') + '"></label>' +
+        '</div>' +
+        '<div class="g2">' +
+          '<label>এক্সেস বাটনের লেখা<input id="uAccess" value="' + esc(V.accessLabel || 'এক্সেস নিন') + '"></label>' +
+          '<label>কার্ডের ব্যাকগ্রাউন্ড রঙ (ঐচ্ছিক)<input id="uCardBg" placeholder="#ffffff" value="' + esc(UStyle.cardBg || '') + '"></label>' +
+        '</div>' +
+      '</div>' +
+      '<div class="card">' +
+        '<div class="row" style="justify-content:space-between">' +
+          '<h3 style="margin:0">🔗 বিজ্ঞাপন লিংক পুল (একাধিক লিংক যোগ করুন)</h3>' +
+          '<button class="btn s" id="addAdRow" type="button">➕ নতুন লিংক যোগ করুন</button>' +
+        '</div>' +
+        '<p class="mut sm" style="margin-top:6px">রোটেশন চালু থাকলে ফ্রন্ট সাইটে ইউজার প্রতিবার আলাদা আলাদা লিংক দেখবে, একই বিজ্ঞাপন বারবার আসবে না।</p>' +
+        '<div id="adRows"></div>' +
+      '</div>' +
+      '<div class="row">' +
+        '<button class="btn" id="saveUnlock" type="button">💾 আনলক ও রোটেশন সেভ করুন</button>' +
+        '<button class="btn gh" id="testRot" type="button">🎲 রোটেশন প্রিভিউ টেস্ট</button>' +
+      '</div>' +
+      '<div class="note" id="rotOut" hidden style="margin-top:12px"></div>';
+
+    function drawRows(){
+      var wrap = $('#adRows'); wrap.innerHTML = '';
+      ads.forEach(function(ad, idx){
+        var row = document.createElement('div'); row.className = 'ad-row';
+        row.innerHTML =
+          '<label>বাটনের লেখা<input class="ad-lbl" value="' + esc(ad.label || ((idx+1)+'ম বিজ্ঞাপন দেখুন')) + '"></label>' +
+          '<label>বিজ্ঞাপন লিংক (Direct Link / Smartlink)<input class="ad-url" placeholder="https://..." value="' + esc(ad.url || '') + '"></label>' +
+          '<label>সময় (সে.)<input class="ad-sec" type="number" min="1" max="60" value="' + esc(ad.seconds || baseSec) + '"></label>' +
+          '<button class="btn bad s" type="button">🗑</button>';
+        $('button', row).onclick = function(){ ads.splice(idx, 1); drawRows(); };
+        row.querySelector('.ad-lbl').oninput = function(e){ ads[idx].label = e.target.value; };
+        row.querySelector('.ad-url').oninput = function(e){ ads[idx].url = e.target.value; };
+        row.querySelector('.ad-sec').oninput = function(e){ ads[idx].seconds = parseInt(e.target.value, 10) || baseSec; };
+        wrap.appendChild(row);
+      });
+    }
+    drawRows();
+
+    $('#addAdRow').onclick = function(){
+      var n = ads.length + 1;
+      ads.push({ label: n + 'নং বিজ্ঞাপন দেখুন', url: '', seconds: parseInt($('#uSec').value, 10) || 5 });
+      drawRows();
+    };
+
+    $('#testRot').onclick = function(){
+      var valid = ads.filter(function(a){ return a.url && a.url.trim(); });
+      if (!valid.length) { toast('অন্তত একটি বিজ্ঞাপন লিংক দিন'); return; }
+      var count = Math.max(1, parseInt($('#uCount').value, 10) || 2);
+      var pool = valid.slice();
+      for (var i = pool.length - 1; i > 0; i--){
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = pool[i]; pool[i] = pool[j]; pool[j] = tmp;
+      }
+      var picked = [];
+      for (var k = 0; k < count; k++){ picked.push(pool[k % pool.length]); }
+      var out = $('#rotOut'); out.hidden = false;
+      out.innerHTML = '<b>রোটেশন টেস্ট ফলাফল (' + count + 'টি ধাপ):</b><br>' + picked.map(function(p, i){ return (i+1) + '. ' + esc(p.label) + ' → <code>' + esc(p.url) + '</code> (' + (p.seconds || 5) + ' সে.)'; }).join('<br>');
+    };
+
+    $('#saveUnlock').onclick = function(){
+      var cleanAds = ads.map(function(a, i){
+        return { label: (a.label || ((i+1)+'ম বিজ্ঞাপন দেখুন')).trim(), url: (a.url || '').trim(), seconds: parseInt(a.seconds, 10) || parseInt($('#uSec').value, 10) || 5 };
+      }).filter(function(a){ return a.url; });
+      var payload = {
+        verify: {
+          enabled: $('#uEnabled').checked,
+          rotateAds: $('#uRotate').checked,
+          adCount: parseInt($('#uCount').value, 10) || 0,
+          seconds: parseInt($('#uSec').value, 10) || 5,
+          title: $('#uTitle').value.trim() || 'পোস্ট আনলক যাচাই',
+          accessLabel: $('#uAccess').value.trim() || 'এক্সেস নিন',
+          url: cleanAds[0] ? cleanAds[0].url : '',
+          ads: cleanAds,
+          rotationVersion: Date.now()
+        },
+        unlockStyle: {
+          cardBg: $('#uCardBg').value.trim()
+        }
+      };
+      db.doc('settings/site').set(payload, { merge: true }).then(function(){
+        toast('পোস্ট আনলক ও অ্যাড রোটেশন সেভ হয়েছে ✓');
+      }).catch(function(e){ toast(e.message); });
+    };
+  });
+}
+
+/* ---------- মেইনটেইনেন্স মোড মডিউল ---------- */
+function vMaint(v){
+  db.doc('settings/site').get().then(function(s){
+    var d = s.exists ? s.data() : {};
+    var M = d.maintenance || {};
+    var on = !!M.enabled;
+    v.innerHTML = '<h2>🛠️ মেইনটেইনেন্স মোড</h2>' +
+      '<div class="card ' + (on ? 'maint-on' : '') + '">' +
+        '<div class="row" style="justify-content:space-between;margin-bottom:10px">' +
+          '<div><b style="font-size:1.1rem">বর্তমান অবস্থা:</b> ' + (on ? '<span style="color:var(--bad);font-weight:700">🔴 মেইনটেইনেন্স মোড চালু আছে</span>' : '<span style="color:var(--ok);font-weight:700">🟢 সাইট সবার জন্য লাইভ আছে</span>') + '</div>' +
+        '</div>' +
+        '<label class="chk"><input id="mOn" type="checkbox"' + (on ? ' checked' : '') + '> <b>মেইনটেইনেন্স মোড চালু করুন (ভিজিটররা সাইটে প্রবেশ করতে পারবে না)</b></label>' +
+        '<label>শিরোনাম (বাংলা)<input id="mTitle" value="' + esc(M.title || 'সাইট মেইনটেইনেন্স চলছে') + '"></label>' +
+        '<label>বার্তা / মেসেজ<textarea id="mMsg" style="font-family:inherit">' + esc(M.message || 'আমরা সাইটটি আরও উন্নত করছি। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।') + '</textarea></label>' +
+        '<div class="g2">' +
+          '<label>আনুমানিক ফিরে আসার সময় (ঐচ্ছিক)<input id="mEta" placeholder="যেমন: রাত ১০:৩০ টা" value="' + esc(M.eta || '') + '"></label>' +
+          '<label>যোগাযোগ / সাপোর্ট লিংক (ঐচ্ছিক)<input id="mLink" placeholder="https://t.me/..." value="' + esc(M.contact || '') + '"></label>' +
+        '</div>' +
+        '<button class="btn ' + (on ? 'ok' : 'warn') + '" id="mSave" type="button" style="margin-top:14px">💾 মেইনটেইনেন্স সেটিংস আপডেট করুন</button>' +
+      '</div>';
+    $('#mSave').onclick = function(){
+      var payload = {
+        maintenance: {
+          enabled: $('#mOn').checked,
+          title: $('#mTitle').value.trim(),
+          message: $('#mMsg').value.trim(),
+          eta: $('#mEta').value.trim(),
+          contact: $('#mLink').value.trim(),
+          updatedAt: Date.now()
+        }
+      };
+      db.doc('settings/site').set(payload, { merge: true }).then(function(){
+        toast(payload.maintenance.enabled ? 'মেইনটেইনেন্স মোড চালু হয়েছে' : 'সাইট আবার লাইভ করা হয়েছে ✓');
+        vMaint(v);
+      }).catch(function(e){ toast(e.message); });
+    };
+  });
+}
+
+/* ---------- রোল ও টিম ম্যানেজমেন্ট (Admin / Moderator / Editor) ---------- */
+function vRoles(v){
+  v.innerHTML = '<h2>🛡️ অ্যাডমিন, মডারেটর ও এডিটর রোল সেট</h2>' +
+    '<div class="card">' +
+      '<h3 style="margin-top:0">➕ নতুন টিম মেম্বার / রোল যুক্ত করুন</h3>' +
+      '<p class="mut sm">ইউজারের Firebase UID দিয়ে তাকে অ্যাডমিন, মডারেটর বা এডিটর রোল দিন।</p>' +
+      '<form id="rf">' +
+        '<div class="g3">' +
+          '<label>ইউজারের UID<input id="rUid" required placeholder="Firebase Auth UID"></label>' +
+          '<label>নাম / ইমেইল (চেনার জন্য)<input id="rName" placeholder="example@mail.com"></label>' +
+          '<label>রোল নির্বাচন করুন<select id="rRole"><option value="admin">👑 অ্যাডমিন (পূর্ণ এক্সেস)</option><option value="moderator">🛡️ মডারেটর (ভিডিও, পেমেন্ট, ইউজার, চ্যাট)</option><option value="editor">✍️ এডিটর (ভিডিও, হিরো, নোটিফিকেশন)</option></select></label>' +
+        '</div>' +
+        '<label class="chk"><input id="rActive" type="checkbox" checked> একাউন্ট সক্রিয় (Active) রাখুন</label>' +
+        '<button class="btn" type="submit" style="margin-top:12px">💾 রোল সেভ করুন</button>' +
+      '</form>' +
+    '</div>' +
+    '<div class="tbl" id="rlist"><p class="mut">লোড হচ্ছে...</p></div>';
+
+  $('#rf').onsubmit = function(e){
+    e.preventDefault();
+    var uid = $('#rUid').value.trim();
+    if (!uid) { toast('UID দিন'); return; }
+    db.doc('admins/' + uid).set({
+      name: $('#rName').value.trim(),
+      role: $('#rRole').value,
+      active: $('#rActive').checked,
+      updatedAt: FV.serverTimestamp()
+    }, { merge: true }).then(function(){
+      toast('রোল সফলভাবে সেট হয়েছে ✓');
+      $('#rf').reset();
+      $('#rActive').checked = true;
+    }).catch(function(err){ toast(err.message); });
+  };
+
+  viewSubs.push(db.collection('admins').onSnapshot(function(qs){
+    var L = $('#rlist'); if (!L) return;
+    if (qs.empty) { L.innerHTML = '<p class="mut">কোনো টিম মেম্বার নেই</p>'; return; }
+    L.innerHTML = '';
+    qs.forEach(function(d){
+      var x = d.data() || {};
+      var r = x.role || 'admin';
+      var el = document.createElement('div'); el.className = 'it';
+      el.innerHTML =
+        '<div class="inf"><b>' + esc(x.name || d.id) + ' <span class="role-badge ' + esc(r) + '">' + esc(ROLE_LABEL[r] || r) + '</span></b>' +
+        '<span class="mut sm">UID: ' + esc(d.id) + ' · অবস্থা: ' + (x.active === false ? 'বন্ধ' : 'সক্রিয়') + '</span></div>' +
+        '<select class="rsel" style="width:auto;padding:6px 10px"><option value="admin"' + (r==='admin'?' selected':'') + '>অ্যাডমিন</option><option value="moderator"' + (r==='moderator'?' selected':'') + '>মডারেটর</option><option value="editor"' + (r==='editor'?' selected':'') + '>এডিটর</option></select>' +
+        '<button class="btn gh s" data-a="tog" type="button">' + (x.active === false ? 'চালু করুন' : 'বন্ধ করুন') + '</button>' +
+        (d.id !== ME.uid ? '<button class="btn bad s" data-a="del" type="button">🗑</button>' : '');
+      $('.rsel', el).onchange = function(ev){
+        db.doc('admins/' + d.id).update({ role: ev.target.value }).then(function(){ toast('রোল আপডেট হয়েছে ✓'); });
+      };
+      el.onclick = function(ev){
+        var a = ev.target.closest('[data-a]'); if (!a) return; a = a.getAttribute('data-a');
+        if (a === 'tog') db.doc('admins/' + d.id).update({ active: x.active === false });
+        if (a === 'del' && confirm('এই মেম্বারকে রিমুভ করবেন?')) db.doc('admins/' + d.id).delete();
+      };
+      L.appendChild(el);
+    });
+  }));
 }
 
 /* ---------- ডিপোজিট ---------- */
@@ -369,37 +724,59 @@ function vChat(v){
   }
 }
 
-/* ---------- সেটিংস ---------- */
+/* ---------- সাইট সেটিংস (ফ্রন্ট সাইটের সকল টেক্সট, ভাষা, পেমেন্ট ও বিজ্ঞাপন কোড) ---------- */
 var FIELDS = [
-  ['সাইট', [['siteName','সাইটের নাম','text'],['logo','লোগো ইমেজ লিংক (ঐচ্ছিক)','text'],['heroTitle','হিরো টাইটেল','text'],['heroText','হিরো বর্ণনা','text'],['announce','ঘোষণা (উপরে দেখাবে, ঐচ্ছিক)','text'],['facebook','Facebook লিংক','text'],['telegram','Telegram লিংক','text'],['youtube','YouTube লিংক','text'],['whatsapp','WhatsApp নম্বর (দেশের কোড সহ)','text']]],
-  ['পেমেন্ট', [['payment.bkash','bKash নম্বর','text'],['payment.nagad','Nagad নম্বর','text'],['payment.minDeposit','ন্যূনতম ডিপোজিট','number'],['payment.minWithdraw','ন্যূনতম উইথড্র','number']]],
-  ['ভিডিও চালুর আগের ভেরিফাই', [['verify.enabled','ভেরিফাই চালু','check'],['verify.url','ভেরিফাই লিংক (ক্লিক করলে এই লিংক খুলবে)','text'],['verify.seconds','অপেক্ষার সময় (সেকেন্ড)','number'],['verify.title','ভেরিফাই বক্সের লেখা','text'],['verify.label','বাটনের লেখা','text']]],
-  ['বিজ্ঞাপন', [['ads.enabled','সব বিজ্ঞাপন চালু','check'],['ads.feedEvery','কয়টি ভিডিও পর পর ফিড অ্যাড','number'],['ads.top','Top (হোমপেজের উপরে)','area'],['ads.feed','Feed (ভিডিওর মাঝে)','area'],['ads.player','Player (প্লেয়ারের নিচে)','area'],['ads.bottom','Bottom (পেজের নিচে)','area'],['ads.sticky','Sticky (নিচে ভাসমান)','area']]]
+  ['সাইটের পরিচয় ও ভাষা', [
+    ['siteName','সাইটের নাম (বাংলা)','text'],
+    ['siteNameEn','সাইটের নাম (English)','text'],
+    ['tagline','সাবটাইটেল (বাংলা)','text'],
+    ['taglineEn','সাবটাইটেল (English)','text'],
+    ['copyright','কপিরাইট টেক্সট','text'],
+    ['logo','লোগো ইমেজ লিংক (ঐচ্ছিক)','text'],
+    ['announce','ঘোষণা (উপরে দেখাবে, ঐচ্ছিক)','text']
+  ]],
+  ['সোশ্যাল লিংক', [
+    ['facebook','Facebook লিংক','text'],
+    ['telegram','Telegram লিংক','text'],
+    ['youtube','YouTube লিংক','text'],
+    ['whatsapp','WhatsApp নম্বর (দেশের কোড সহ)','text']
+  ]],
+  ['পেমেন্ট', [
+    ['payment.bkash','bKash নম্বর','text'],
+    ['payment.nagad','Nagad নম্বর','text'],
+    ['payment.minDeposit','ন্যূনতম ডিপোজিট','number'],
+    ['payment.minWithdraw','ন্যূনতম উইথড্র','number']
+  ]],
+  ['জেনারেল বিজ্ঞাপন কোড', [
+    ['ads.enabled','সব বিজ্ঞাপন চালু','check'],
+    ['ads.feedEvery','কয়টি ভিডিও পর পর ফিড অ্যাড','number'],
+    ['ads.top','Top (হোমপেজের উপরে)','area'],
+    ['ads.feed','Feed (ভিডিওর মাঝে)','area'],
+    ['ads.player','Player (প্লেয়ারের নিচে)','area'],
+    ['ads.bottom','Bottom (পেজের নিচে)','area'],
+    ['ads.sticky','Sticky (নিচে ভাসমান)','area']
+  ]]
 ];
 function getPath(o, p){ return p.split('.').reduce(function(a, k){ return a == null ? undefined : a[k]; }, o); }
 function setPath(o, p, val){ var k = p.split('.'), c = o; k.slice(0, -1).forEach(function(x){ c = c[x] = c[x] || {}; }); c[k[k.length - 1]] = val; }
 function vSettings(v){
   db.doc('settings/site').get().then(function(s){
     var d = s.exists ? s.data() : {};
-    if (getPath(d, 'verify.url') === undefined) setPath(d, 'verify.url', 'https://uplcm.com/4/12003305');
-    if (getPath(d, 'verify.seconds') === undefined) setPath(d, 'verify.seconds', 5);
-    if (getPath(d, 'verify.enabled') === undefined) setPath(d, 'verify.enabled', true);
-    if (getPath(d, 'verify.label') === undefined) setPath(d, 'verify.label', 'ভেরিফাই করুন');
-    v.innerHTML = '<h2>⚙️ সেটিংস</h2><form id="sf">' + FIELDS.map(function(g){
+    v.innerHTML = '<h2>⚙️ সাইট সেটিংস</h2><form id="sf">' + FIELDS.map(function(g){
       return '<div class="card"><h3 style="margin-top:0">' + g[0] + '</h3><div class="' + (g[1].some(function(f){ return f[2] === 'area'; }) ? '' : 'g2') + '">' + g[1].map(function(f){
         var val = getPath(d, f[0]);
         if (f[2] === 'check') return '<label class="chk"><input type="checkbox" data-p="' + f[0] + '"' + (val ? ' checked' : '') + '> ' + f[1] + '</label>';
         if (f[2] === 'area') return '<label>' + f[1] + '<textarea data-p="' + f[0] + '" placeholder="অ্যাড কোড (script / html) এখানে পেস্ট করুন">' + esc(val || '') + '</textarea></label>';
         return '<label>' + f[1] + '<input data-p="' + f[0] + '" data-n="' + (f[2] === 'number' ? 1 : 0) + '" value="' + esc(val == null ? '' : val) + '"></label>';
       }).join('') + '</div></div>';
-    }).join('') + '<button class="btn" type="submit">💾 সেটিংস সেভ করুন</button></form>';
+    }).join('') + '<button class="btn" type="submit">💾 সেটিংস সেভ করুন ও লাইভ আপডেট দিন</button></form>';
     $('#sf').onsubmit = function(e){
       e.preventDefault(); var out = {};
       Array.prototype.forEach.call($('#sf').querySelectorAll('[data-p]'), function(el){
         var val = el.type === 'checkbox' ? el.checked : (el.getAttribute('data-n') === '1' ? (parseFloat(el.value) || 0) : el.value.trim());
         setPath(out, el.getAttribute('data-p'), val);
       });
-      db.doc('settings/site').set(out, { merge: true }).then(function(){ toast('সেভ হয়েছে ✓'); }).catch(function(er){ toast(er.message); });
+      db.doc('settings/site').set(out, { merge: true }).then(function(){ toast('সেটিংস সেভ হয়েছে ও ফ্রন্ট সাইটে লাইভ আপডেট হবে ✓'); }).catch(function(er){ toast(er.message); });
     };
   });
 }
